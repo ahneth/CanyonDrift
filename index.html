@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Canyon Drift: Relic Run v0.1.0</title>
+  <link rel="stylesheet" href="css/canyondrift.css">
+</head>
+<body>
+  <canvas id="canyonCanvas" tabindex="0" aria-label="Canyon Drift: Relic Run 3D WebGL2 Canvas"></canvas>
+  <div id="cdMotionBlur" aria-hidden="true"></div>
+  <div id="cdToast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="hud-layer">
+    <div class="hud-top">
+      <section class="hud-card hud-gauges" aria-label="Vehicle Telemetry">
+        <div class="gauge-row">
+          <span class="gauge-label">FUEL</span>
+          <div class="gauge-bar"><div id="hudFuelFill" class="gauge-fill fuel" style="width:100%"></div></div>
+          <span id="hudFuelVal" class="gauge-num">100%</span>
+        </div>
+        <div class="gauge-row">
+          <span class="gauge-label">HULL</span>
+          <div class="gauge-bar"><div id="hudHullFill" class="gauge-fill hull" style="width:100%"></div></div>
+          <span id="hudHullVal" class="gauge-num">100%</span>
+        </div>
+        <div class="speed-meta">
+          <span id="hudSpeedVal">0 km/h</span>
+          <span id="hudSurfaceBadge">DRY GRAVEL</span>
+        </div>
+      </section>
+
+      <div class="hud-right">
+        <section class="hud-card hud-chips" aria-label="Run Progress">
+          <span class="chip">Scrap: <strong id="hudScrapVal">40</strong></span>
+          <span class="chip">Water: <strong id="hudWaterVal">0</strong></span>
+          <span class="chip" id="hudRankVal">R1 (+1)</span>
+          <span class="chip" id="hudXpVal">0/100 XP</span>
+          <span class="chip chip-sector" id="hudSectorVal">Sector 1: Rustwind Switchback</span>
+        </section>
+        <div class="hud-actions">
+          <button id="btnGarage" class="cd-btn cd-btn-primary" type="button" aria-label="Open Garage and Upgrades">Garage (G)</button>
+          <button id="btnUltraRealism" class="cd-btn" type="button" aria-pressed="true" aria-label="Disable ultra realistic graphics">Ultra</button>
+          <button id="btnAudioMute" class="cd-btn" type="button" aria-pressed="true" aria-label="Unmute sound">Audio: Off</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="touch-cluster" aria-label="Steering Controls">
+        <button id="btnTouchLeft" class="touch-btn" type="button" aria-label="Steer Left">◀</button>
+        <button id="btnTouchRight" class="touch-btn" type="button" aria-label="Steer Right">▶</button>
+        <button id="btnTouchDrift" class="touch-btn" type="button" aria-label="Drift">DRIFT</button>
+      </div>
+
+      <div class="controls-hint">WASD / Arrows: Drive • Space: Drift • Shift: Turbo • F: Pulse Cannon • G: Garage • v0.1.0</div>
+
+      <div class="touch-cluster" aria-label="Drive and Combat Controls">
+        <button id="btnTouchFire" class="touch-btn fire" type="button" aria-label="Fire Pulse Cannon">FIRE</button>
+        <button id="btnTouchTurbo" class="touch-btn" type="button" aria-label="Turbo Boost">TURBO</button>
+        <button id="btnTouchBrake" class="touch-btn" type="button" aria-label="Brake or Reverse">BRK</button>
+        <button id="btnTouchGas" class="touch-btn" type="button" aria-label="Accelerate">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalGarage" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="garageTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="garageTitle">Canyon Rig Garage &amp; Driver Rank</h2>
+        <button id="btnCloseGarage" class="cd-btn" type="button" aria-label="Resume Canyon Run">Resume</button>
+      </div>
+      <p id="garageHeaderMeta" class="modal-meta">Rank 1 • Scrap: 40</p>
+      <div class="garage-grid">
+        <div class="garage-section">
+          <h3>Driver Rank Upgrades</h3>
+          <div id="garageStatsList"></div>
+        </div>
+        <div class="garage-section">
+          <h3>Installed Gear</h3>
+          <div id="garageEquipList" class="equip-grid"></div>
+          <h3>Scavenged Relics (Earned Only)</h3>
+          <div id="garageInventoryList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalGameOver" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="gameOverTitle">RUN ENDED</h2>
+      </div>
+      <p id="gameOverReason" class="modal-meta"></p>
+      <ul id="gameOverSummary" class="summary-list"></ul>
+      <div class="modal-actions">
+        <button id="btnGameOverGarage" class="cd-btn" type="button">Open Garage</button>
+        <button id="btnRestartRun" class="cd-btn cd-btn-primary" type="button">Launch Next Run</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/version.js"></script>
+  <script src="js/loot.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/realism.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
